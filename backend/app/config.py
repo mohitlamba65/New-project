@@ -1,0 +1,31 @@
+from functools import lru_cache
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file='.env', env_file_encoding='utf-8', extra='ignore')
+
+    app_env: str = 'development'
+    app_name: str = 'GenAI WhatsApp Bot'
+    log_level: str = 'INFO'
+    api_host: str = '0.0.0.0'
+    api_port: int = 8000
+
+    database_url: str
+    redis_url: str
+    qdrant_url: str
+    qdrant_collection: str = 'knowledge_chunks'
+
+    gemini_api_key: str
+    gemini_model: str = 'gemini-2.5-flash'
+    gemini_embed_model: str = 'text-embedding-004'
+
+    twilio_account_sid: str
+    twilio_auth_token: str
+    twilio_whatsapp_number: str
+    twilio_validate_signature: bool = True
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

@@ -1,0 +1,14 @@
+fastapi==0.118.0
+uvicorn[standard]==0.37.0
+python-dotenv==1.1.1
+pydantic==2.11.10
+pydantic-settings==2.11.0
+sqlalchemy==2.0.43
+psycopg[binary]==3.2.10
+celery==5.5.3
+redis==6.4.0
+twilio==9.8.4
+google-genai==1.65.0
+qdrant-client==1.15.1
+python-multipart==0.0.20
+httpx==0.28.1
